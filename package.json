@@ -1,0 +1,15 @@
+{
+  "name": "ellipse-lounge-bar",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "build": "node build.mjs",
+    "check": "node --check app.js && node --check server.mjs && node --check build.mjs && node --check hero-carousel.js && node --check atmosphere-scroll.js && node --check invitation-reveal.js && node --check footer-rotation.js && node --check age-gate.js && node --check hero-parallax.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

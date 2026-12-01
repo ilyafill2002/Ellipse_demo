@@ -1,0 +1,22 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1140" height="647" viewBox="0 0 1140 647" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="cocktail_shadow" clip-path="url(#clip0_0_37)">
+<g id="Union" filter="url(#filter0_f_0_37)">
+<path d="M-177 130.86C-111 36.3603 81.0002 -1.13982 256.5 49.8601C403.5 85.8601 572.5 113 638.5 195.5C676.327 242.783 670.991 278.887 615.398 314.757L885.056 436.876C906.178 433.127 930.337 431 956 431C1038.84 431 1106 453.162 1106 480.5C1106 507.838 1038.84 530 956 530C873.157 530 806 507.838 806 480.5C806 468.556 818.819 457.6 840.165 449.049L581.259 333.77C574.449 337.116 567.199 340.477 559.5 343.86C439.5 379.86 303 363.36 175.5 321.36C39 277.86 -105 211.86 -177 130.86Z" fill="url(#paint0_linear_0_37)"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_37" x="-197" y="6.99976" width="1323" height="543" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="10" result="effect1_foregroundBlur_0_37"/>
+</filter>
+<linearGradient id="paint0_linear_0_37" x1="897.5" y1="27" x2="1049.12" y2="557.472" gradientUnits="userSpaceOnUse">
+<stop stop-color="#02051A" stop-opacity="0"/>
+<stop offset="0.270773" stop-color="#020416" stop-opacity="0.7"/>
+<stop offset="1" stop-color="#010311" stop-opacity="0.2"/>
+</linearGradient>
+<clipPath id="clip0_0_37">
+<rect width="1140" height="647" fill="white"/>
+</clipPath>
+</defs>
+</svg>

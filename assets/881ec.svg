@@ -1,0 +1,21 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="2155.02" height="971.531" viewBox="0 0 2155.02 971.531" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 1">
+<ellipse id="Ellipse 3" cx="1469.01" cy="542.265" rx="636.853" ry="273.764" transform="rotate(-15 1469.01 542.265)" fill="url(#paint0_radial_0_283)"/>
+<ellipse id="Ellipse 4" opacity="0.5" cx="421.497" cy="264.976" rx="421.497" ry="264.976" transform="matrix(-0.965926 -0.258819 -0.258819 0.965926 951.431 218.183)" fill="url(#paint1_radial_0_283)"/>
+<ellipse id="Ellipse 5" cx="763" cy="592.5" rx="614" ry="256.5" fill="url(#paint2_radial_0_283)"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_283" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1469.01 542.265) rotate(90) scale(273.764 636.853)">
+<stop stop-color="#0C53DB"/>
+<stop offset="1" stop-color="#0C53DB" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="paint1_radial_0_283" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(421.497 264.976) rotate(90) scale(264.976 421.497)">
+<stop stop-color="#0C53DB"/>
+<stop offset="1" stop-color="#0C53DB" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="paint2_radial_0_283" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(763 592.5) rotate(180) scale(614 256.5)">
+<stop stop-color="#0C53DB"/>
+<stop offset="1" stop-color="#0C53DB" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>
