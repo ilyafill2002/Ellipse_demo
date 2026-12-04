@@ -111,7 +111,7 @@ $('#booking-form').addEventListener('submit',event=>{
   if(!event.currentTarget.reportValidity())return;
   const data=new FormData(event.currentTarget);
   const date=new Date(`${data.get('date')}T12:00:00`).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});
-  const message=`Здравствуйте! Хочу забронировать стол в ELLIPSE.\nИмя: ${String(data.get('name')).trim()}\nДата: ${date}\nВремя: ${data.get('time')}\nГостей: ${data.get('guests')}\nПодскажите, пожалуйста, есть ли свободный столик?`;
+  const message=`Здравствуйте! Хочу забронировать стол в ELLIPSE.${data.get("space") ? `\nПространство: ${data.get("space")}` : ""}\nИмя: ${String(data.get('name')).trim()}\nДата: ${date}\nВремя: ${data.get('time')}\nГостей: ${data.get('guests')}\nПодскажите, пожалуйста, есть ли свободный столик?`;
   const link=document.createElement('a');link.className='button button-gold';link.textContent='Открыть WhatsApp ↗';link.href=`https://wa.me/79827330888?text=${encodeURIComponent(message)}`;link.target='_blank';link.rel='noopener noreferrer';
   showInfo('Ваш вечер в ELLIPSE',[paragraph(`${String(data.get('name')).trim()}, ${date}, ${data.get('time')}. Гостей: ${data.get('guests')}.`),paragraph('Отправьте сообщение в WhatsApp. Бронь будет оформлена после подтверждения командой ELLIPSE.'),link]);
 });

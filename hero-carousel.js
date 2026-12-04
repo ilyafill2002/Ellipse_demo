@@ -1,7 +1,6 @@
 /* Figma cocktail_image variants, paired by shape with cocktail_shadow. */
 (() => {
   const hero = document.querySelector('.hero');
-  const button = document.querySelector('.hero-circle');
   const cocktailTrack = document.querySelector('.hero-cocktail-track');
   const shadowTrack = document.querySelector('.hero-shadow-track');
   const status = document.querySelector('#hero-cocktail-status');
@@ -46,6 +45,12 @@
   }
   let index=0;
   let busy=false;
+  let visible=false;
+  let timer=0;
+  const interval=2000;
+  function canPlay(){return visible && !document.hidden && !motion.matches;}
+  function schedule(){clearTimeout(timer);if(canPlay())timer=setTimeout(nextCocktail,interval);}
+  function syncPlayback(){clearTimeout(timer);if(!busy)schedule();}
   let currentCocktail=makeSlide(variants[0]);
   let currentShadow=makeSlide(variants[0],true);
   cocktailTrack.replaceChildren(currentCocktail);shadowTrack.replaceChildren(currentShadow);
@@ -53,7 +58,8 @@
   variants.forEach(preload);
   async function nextCocktail(){
     if(busy)return;
-    busy=true;button.setAttribute('aria-busy','true');
+    clearTimeout(timer);
+    busy=true;
     const nextIndex=(index+1)%variants.length;
     const variant=variants[nextIndex];
     try{
@@ -62,12 +68,13 @@
         status.textContent='Не удалось загрузить коктейль. Попробуйте ещё раз.';
         return;
       }
+      if(!visible || document.hidden)return;
       const next=makeSlide(variant);
       const shadow=makeSlide(variant,true);
       next.style.transform='translate3d(110%,0,0)';shadow.style.transform='translate3d(110%,0,0)';
       cocktailTrack.append(next);shadowTrack.append(shadow);
       if(!motion.matches){
-        const options={duration:950,easing:'cubic-bezier(.65,0,.25,1)',fill:'forwards'};
+        const options={duration:1400,easing:'cubic-bezier(.65,0,.25,1)',fill:'forwards'};
         const animations=[
           currentCocktail.animate([{transform:'translate3d(0,0,0)'},{transform:'translate3d(-110%,0,0)'}],options),
           currentShadow.animate([{transform:'translate3d(0,0,0)'},{transform:'translate3d(-110%,0,0)'}],options),
@@ -82,9 +89,17 @@
       currentCocktail=next;currentShadow=shadow;index=nextIndex;
       hero.dataset.cocktail=variant.name;hero.dataset.shadow=variant.shape;
       status.textContent=`${variant.label}. ${index+1} из ${variants.length}.`;
-    }finally{busy=false;button.removeAttribute('aria-busy');}
+    }finally{busy=false;schedule();}
   }
-  button.addEventListener('click',nextCocktail);
+  const observer=new IntersectionObserver(entries=>{
+    visible=entries[0].isIntersecting;
+    syncPlayback();
+  },{threshold:0});
+  observer.observe(hero);
+  document.addEventListener('visibilitychange',syncPlayback);
+  motion.addEventListener('change',syncPlayback);
+  window.addEventListener('pagehide',()=>clearTimeout(timer));
+  window.addEventListener('pageshow',syncPlayback);
   let pointer;
   hero.addEventListener('pointerdown',event=>{
     if(event.pointerType==='mouse'||event.target.closest('a,button,input,select'))return;
